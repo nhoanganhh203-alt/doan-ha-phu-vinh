@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Portfolio cá nhân của Đoàn Hà Phú Vinh - Sinh viên Công nghệ thông tin, đam mê lập trình, phát triển Web và phần mềm hiện đại.">
+  <meta name="theme-color" content="#030712">
+  <title>Đoàn Hà Phú Vinh | IT Student &amp; Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="tab-transition-flash" class="tab-transition-flash" aria-hidden="true"></div>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-purple"></div>
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <nav class="floating-nav" aria-label="Điều hướng chính">
+      <a href="#home" class="brand-logo nav-trigger" data-target="home" aria-label="Đoàn Hà Phú Vinh - Trang chủ">
+        <span class="logo-bracket">&lt;</span><span class="logo-text">PhúVinh</span><span class="logo-slash"> /&gt;</span>
+      </a>
+
+      <div class="nav-Menu-wrapper" id="nav-menu-wrapper">
+        <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
+        <span class="nav-pill-hover" id="nav-pill-hover" aria-hidden="true"></span>
+        <ul class="nav-links" id="nav-links">
+          <li>
+            <a href="#home" class="nav-link nav-trigger active" data-section="home" data-target="home">
+              <i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i>
+              <span>Trang chủ</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link nav-trigger" data-section="about" data-target="about">
+              <i class="fa-solid fa-user-astronaut nav-link-icon" aria-hidden="true"></i>
+              <span>Giới thiệu</span>
+            </a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link nav-trigger" data-section="skills" data-target="skills">
+              <i class="fa-solid fa-microchip nav-link-icon" aria-hidden="true"></i>
+              <span>Kỹ năng</span>
+            </a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link nav-trigger" data-section="projects" data-target="projects">
+              <i class="fa-solid fa-code-branch nav-link-icon" aria-hidden="true"></i>
+              <span>Dự án</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link nav-trigger" data-section="contact" data-target="contact">
+              <i class="fa-solid fa-paper-plane nav-link-icon" aria-hidden="true"></i>
+              <span>Liên hệ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle magnetic-btn" id="theme-toggle" aria-label="Chuyển đổi giao diện Sáng và Tối" title="Đổi giao diện Dark / Light Mode">
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-header">
+        <span class="drawer-badge"><span class="pulse-dot"></span> NAVIGATION MENU</span>
+        <span class="drawer-id">DHPV &bull; 2026</span>
+      </div>
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="#home" class="mobile-nav-link nav-trigger active" data-section="home" data-target="home">
+            <span class="m-nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span class="m-nav-text">
+              <strong>Trang chủ</strong>
+              <small>Tổng quan &amp; Terminal</small>
+            </span>
+            <i class="fa-solid fa-chevron-right m-nav-arrow"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="mobile-nav-link nav-trigger" data-section="about" data-target="about">
+            <span class="m-nav-icon"><i class="fa-solid fa-user-astronaut"></i></span>
+            <span class="m-nav-text">
+              <strong>Giới thiệu</strong>
+              <small>Thông tin &amp; Định hướng</small>
+            </span>
+            <i class="fa-solid fa-chevron-right m-nav-arrow"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="mobile-nav-link nav-trigger" data-section="skills" data-target="skills">
+            <span class="m-nav-icon"><i class="fa-solid fa-microchip"></i></span>
+            <span class="m-nav-text">
+              <strong>Kỹ năng</strong>
+              <small>Công nghệ &amp; Ngôn ngữ</small>
+            </span>
+            <i class="fa-solid fa-chevron-right m-nav-arrow"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="mobile-nav-link nav-trigger" data-section="projects" data-target="projects">
+            <span class="m-nav-icon"><i class="fa-solid fa-code-branch"></i></span>
+            <span class="m-nav-text">
+              <strong>Dự án &amp; Học tập</strong>
+              <small>Sản phẩm &amp; Thực hành</small>
+            </span>
+            <i class="fa-solid fa-chevron-right m-nav-arrow"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-nav-link nav-trigger" data-section="contact" data-target="contact">
+            <span class="m-nav-icon"><i class="fa-solid fa-paper-plane"></i></span>
+            <span class="m-nav-text">
+              <strong>Liên hệ</strong>
+              <small>Kết nối &amp; Mạng xã hội</small>
+            </span>
+            <i class="fa-solid fa-chevron-right m-nav-arrow"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Điều hướng nhanh trên di động">
+    <a href="#home" class="dock-item nav-trigger active" data-section="home" data-target="home">
+      <i class="fa-solid fa-house"></i>
+      <span>Trang chủ</span>
+    </a>
+    <a href="#about" class="dock-item nav-trigger" data-section="about" data-target="about">
+      <i class="fa-solid fa-user-astronaut"></i>
+      <span>Giới thiệu</span>
+    </a>
+    <a href="#skills" class="dock-item nav-trigger" data-section="skills" data-target="skills">
+      <i class="fa-solid fa-microchip"></i>
+      <span>Kỹ năng</span>
+    </a>
+    <a href="#projects" class="dock-item nav-trigger" data-section="projects" data-target="projects">
+      <i class="fa-solid fa-code-branch"></i>
+      <span>Dự án</span>
+    </a>
+    <a href="#contact" class="dock-item nav-trigger" data-section="contact" data-target="contact">
+      <i class="fa-solid fa-paper-plane"></i>
+      <span>Liên hệ</span>
+    </a>
+  </nav>
+
+  <main class="main-content">
+    <section id="home" class="hero-section section-watch">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <div class="status-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="status-text">WELCOME TO MY PROFILE &bull; AVAILABLE FOR LEARNING</span>
+          </div>
+
+          <p class="hero-greeting">Xin chào, mình là</p>
+          <h1 class="hero-title">
+            <span class="gradient-name">Đoàn Hà Phú Vinh</span>
+          </h1>
+
+          <div class="hero-typing-row" aria-live="polite">
+            <span class="typing-prefix">&gt;_</span>
+            <span id="typing-output" class="typing-output">Sinh viên Công nghệ thông tin</span>
+            <span class="typing-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-lead">
+            Sinh viên ngành <strong>Công nghệ thông tin (CNTT)</strong> với niềm đam mê khám phá máy tính, lập trình phần mềm và xây dựng những giao diện web hiện đại, tối ưu trải nghiệm người dùng.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary ripple-btn magnetic-btn nav-trigger" data-target="projects">
+              <span>Xem dự án</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-glass ripple-btn magnetic-btn nav-trigger" data-target="contact">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>Liên hệ ngay</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-tags">
+            <button type="button" class="tech-chip interactive-chip nav-trigger" data-target="skills">
+              <i class="devicon-html5-plain colored"></i> HTML5
+            </button>
+            <button type="button" class="tech-chip interactive-chip nav-trigger" data-target="skills">
+              <i class="devicon-css3-plain colored"></i> CSS3
+            </button>
+            <button type="button" class="tech-chip interactive-chip nav-trigger" data-target="skills">
+              <i class="devicon-javascript-plain colored"></i> JavaScript
+            </button>
+            <button type="button" class="tech-chip interactive-chip nav-trigger" data-target="skills">
+              <i class="devicon-cplusplus-plain colored"></i> C++
+            </button>
+            <button type="button" class="tech-chip interactive-chip nav-trigger" data-target="skills">
+              <i class="devicon-git-plain colored"></i> Git
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-terminal-col reveal-item" data-delay="120">
+          <div class="terminal-window glass-card" data-tilt data-spotlight>
+            <div class="terminal-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="win-dot dot-close"></span>
+                <span class="win-dot dot-min"></span>
+                <span class="win-dot dot-max"></span>
+              </div>
+
+              <div class="terminal-tabs" role="tablist" aria-label="Các tab mã nguồn">
+                <button type="button" class="terminal-tab active" role="tab" aria-selected="true" data-code-tab="profile">
+                  <i class="devicon-javascript-plain colored"></i>
+                  <span>phuVinh.js</span>
+                </button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-code-tab="cpp">
+                  <i class="devicon-cplusplus-plain colored"></i>
+                  <span>core.cpp</span>
+                </button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-code-tab="json">
+                  <i class="fa-solid fa-sliders text-cyan"></i>
+                  <span>goal.json</span>
+                </button>
+              </div>
+
+              <div class="terminal-actions">
+                <button type="button" class="terminal-btn ripple-btn" id="run-code-btn" title="Chạy thử đoạn mã">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Run</span>
+                </button>
+                <button type="button" class="terminal-btn ripple-btn" id="copy-code-btn" title="Sao chép mã nguồn">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="terminal-panels">
+              <div class="terminal-body code-panel active" id="panel-profile" data-panel="profile">
+                <div class="code-line">
+                  <span class="line-no">01</span>
+                  <span class="line-code"><span class="tok-kw">const</span> <span class="tok-var">phuVinh</span> <span class="tok-op">=</span> <span class="tok-punc">{</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">02</span>
+                  <span class="line-code indent-1"><span class="tok-prop">name</span><span class="tok-punc">:</span> <span class="tok-str">"Đoàn Hà Phú Vinh"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">03</span>
+                  <span class="line-code indent-1"><span class="tok-prop">role</span><span class="tok-punc">:</span> <span class="tok-str">"Sinh viên CNTT"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">04</span>
+                  <span class="line-code indent-1"><span class="tok-prop">major</span><span class="tok-punc">:</span> <span class="tok-str">"Công nghệ thông tin"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">05</span>
+                  <span class="line-code indent-1"><span class="tok-prop">passion</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"Coding"</span><span class="tok-punc">,</span> <span class="tok-str">"Web"</span><span class="tok-punc">,</span> <span class="tok-str">"Tech"</span><span class="tok-punc">],</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">06</span>
+                  <span class="line-code indent-1"><span class="tok-prop">stack</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"HTML5"</span><span class="tok-punc">,</span> <span class="tok-str">"CSS3"</span><span class="tok-punc">,</span> <span class="tok-str">"JavaScript"</span><span class="tok-punc">,</span> <span class="tok-str">"C++"</span><span class="tok-punc">],</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">07</span>
+                  <span class="line-code indent-1"><span class="tok-prop">goal</span><span class="tok-punc">:</span> <span class="tok-str">"Trở thành lập trình viên giỏi"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">08</span>
+                  <span class="line-code indent-1"><span class="tok-fn">keepLearning</span><span class="tok-punc">()</span> <span class="tok-punc">{</span> <span class="tok-kw">return</span> <span class="tok-bool">true</span><span class="tok-punc">;</span> <span class="tok-punc">}</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">09</span>
+                  <span class="line-code"><span class="tok-punc">};</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">10</span>
+                  <span class="line-code"><span class="tok-obj">console</span><span class="tok-punc">.</span><span class="tok-fn">log</span><span class="tok-punc">(</span><span class="tok-var">phuVinh</span><span class="tok-punc">.</span><span class="tok-prop">goal</span><span class="tok-punc">);</span><span class="terminal-cursor" aria-hidden="true"></span></span>
+                </div>
+              </div>
+
+              <div class="terminal-body code-panel" id="panel-cpp" data-panel="cpp">
+                <div class="code-line">
+                  <span class="line-no">01</span>
+                  <span class="line-code"><span class="tok-kw">#include</span> <span class="tok-str">&lt;iostream&gt;</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">02</span>
+                  <span class="line-code"><span class="tok-kw">#include</span> <span class="tok-str">&lt;string&gt;</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">03</span>
+                  <span class="line-code"><span class="tok-kw">class</span> <span class="tok-var">DeveloperIT</span> <span class="tok-punc">{</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">04</span>
+                  <span class="line-code indent-1"><span class="tok-kw">public:</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">05</span>
+                  <span class="line-code indent-1"><span class="tok-prop">std::string</span> <span class="tok-var">fullName</span> <span class="tok-op">=</span> <span class="tok-str">"Đoàn Hà Phú Vinh"</span><span class="tok-punc">;</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">06</span>
+                  <span class="line-code indent-1"><span class="tok-prop">std::string</span> <span class="tok-var">focus</span> <span class="tok-op">=</span> <span class="tok-str">"Algorithm &amp; Web Dev"</span><span class="tok-punc">;</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">07</span>
+                  <span class="line-code indent-1"><span class="tok-kw">void</span> <span class="tok-fn">buildFuture</span><span class="tok-punc">()</span> <span class="tok-punc">{</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">08</span>
+                  <span class="line-code indent-1">  <span class="tok-obj">std::cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Clean Code &amp; High Performance!"</span><span class="tok-punc">;</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">09</span>
+                  <span class="line-code indent-1"><span class="tok-punc">}</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">10</span>
+                  <span class="line-code"><span class="tok-punc">};</span><span class="terminal-cursor" aria-hidden="true"></span></span>
+                </div>
+              </div>
+
+              <div class="terminal-body code-panel" id="panel-json" data-panel="json">
+                <div class="code-line">
+                  <span class="line-no">01</span>
+                  <span class="line-code"><span class="tok-punc">{</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">02</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"profile"</span><span class="tok-punc">:</span> <span class="tok-str">"Đoàn Hà Phú Vinh"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">03</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"department"</span><span class="tok-punc">:</span> <span class="tok-str">"Công nghệ thông tin (CNTT)"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">04</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"status"</span><span class="tok-punc">:</span> <span class="tok-str">"Available for Learning &amp; Projects"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">05</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"mindset"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"100% Đam mê"</span><span class="tok-punc">,</span> <span class="tok-str">"24/7 Học hỏi"</span><span class="tok-punc">],</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">06</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"deployment"</span><span class="tok-punc">:</span> <span class="tok-str">"GitHub Pages Ready"</span><span class="tok-punc">,</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">07</span>
+                  <span class="line-code indent-1"><span class="tok-prop">"target"</span><span class="tok-punc">:</span> <span class="tok-str">"Trở thành lập trình viên giỏi"</span></span>
+                </div>
+                <div class="code-line">
+                  <span class="line-no">08</span>
+                  <span class="line-code"><span class="tok-punc">}</span><span class="terminal-cursor" aria-hidden="true"></span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="terminal-console" id="terminal-console">
+              <div class="console-header">
+                <span><i class="fa-solid fa-terminal"></i> TERMINAL OUTPUT</span>
+                <span class="console-status" id="console-status">READY &bull; UTF-8</span>
+              </div>
+              <div class="console-output" id="console-output">
+                <span class="console-prompt">$ node phuVinh.js</span>
+                <span class="console-result">&gt; "Trở thành lập trình viên giỏi" [Status: 200 OK]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section section-padding section-watch">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-kicker">ABOUT ME</span>
+          <h2 class="section-title">Giới thiệu bản thân</h2>
+          <p class="section-subtitle">Hành trình theo đuổi đam mê công nghệ, tư duy lập trình và định hướng phát triển cá nhân.</p>
+        </div>
+
+        <div class="bento-about-grid">
+          <article class="glass-card bento-card bento-welcome reveal-item" data-tilt data-spotlight>
+            <div class="bento-card-top">
+              <span class="bento-tag"><i class="fa-solid fa-bolt"></i> PROFILE OVERVIEW</span>
+              <span class="bento-code-id">ID &bull; DHPV-IT</span>
+            </div>
+            <h3 class="bento-heading">Xin chào! <span class="wave-emoji" aria-hidden="true">👋</span></h3>
+            <p class="bento-paragraph">
+              Mình là <strong>Đoàn Hà Phú Vinh</strong>, hiện đang là sinh viên ngành <strong>Công nghệ thông tin (CNTT)</strong>. Mình yêu thích máy tính, công nghệ, lập trình và luôn không ngừng học hỏi, khám phá những kiến thức mới.
+            </p>
+            <p class="bento-paragraph secondary-text">
+              Với tinh thần chủ động tìm tòi từ kiến thức nền tảng thuật toán C++ cho đến phát triển giao diện Web hiện đại, mình luôn đặt mục tiêu rèn luyện kỹ năng thực chiến mỗi ngày để tạo ra những sản phẩm công nghệ chỉn chu và hữu ích.
+            </p>
+            <div class="welcome-highlights">
+              <div class="highlight-pill">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Web &amp; Software Development</span>
+              </div>
+              <div class="highlight-pill">
+                <i class="fa-solid fa-brain"></i>
+                <span>Tư duy thuật toán &amp; Giải quyết vấn đề</span>
+              </div>
+              <div class="highlight-pill">
+                <i class="fa-solid fa-rocket"></i>
+                <span>Luôn sẵn sàng học công nghệ mới</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-personal-info reveal-item" data-delay="80" data-tilt data-spotlight>
+            <div class="bento-card-top">
+              <span class="bento-tag"><i class="fa-regular fa-id-badge"></i> PERSONAL DATA</span>
+            </div>
+            <h3 class="bento-heading">Thông tin cá nhân</h3>
+
+            <ul class="info-list">
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-user-check"></i></div>
+                <div class="info-content">
+                  <span class="info-label">Họ và tên</span>
+                  <strong class="info-value">Đoàn Hà Phú Vinh</strong>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="info-content">
+                  <span class="info-label">Nghề nghiệp</span>
+                  <strong class="info-value">Sinh viên CNTT</strong>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="info-content">
+                  <span class="info-label">Chuyên ngành</span>
+                  <strong class="info-value">Công nghệ thông tin</strong>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-code"></i></div>
+                <div class="info-content">
+                  <span class="info-label">Lĩnh vực quan tâm</span>
+                  <strong class="info-value">Lập trình và công nghệ</strong>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="info-content">
+                  <span class="info-label">Mục tiêu</span>
+                  <strong class="info-value highlight-goal">Trở thành lập trình viên giỏi</strong>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="glass-card bento-card bento-vision reveal-item" data-delay="160" data-tilt data-spotlight>
+            <div class="bento-card-top">
+              <span class="bento-tag"><i class="fa-solid fa-compass"></i> VISION &amp; INTERESTS</span>
+              <span class="bento-code-id">MINDSET &bull; 2026</span>
+            </div>
+
+            <div class="vision-grid-layout">
+              <div class="vision-text-block">
+                <h3 class="bento-heading">Định hướng &amp; Sở thích</h3>
+                <p class="bento-paragraph">
+                  Tìm hiểu công nghệ mới, khám phá phần mềm, lập trình và sáng tạo những sản phẩm công nghệ. Không ngừng trau dồi kiến thức về Công nghệ thông tin và phát triển kỹ năng lập trình vững chắc.
+                </p>
+                <div class="interest-pills">
+                  <span class="pill-tag">Tech Explorer</span>
+                  <span class="pill-tag">Coding</span>
+                  <span class="pill-tag">Software</span>
+                  <span class="pill-tag">Creative</span>
+                  <span class="pill-tag">Clean Code</span>
+                </div>
+              </div>
+
+              <div class="vision-metrics">
+                <div class="metric-box">
+                  <span class="metric-number">100%</span>
+                  <span class="metric-label">Đam mê</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-number">24/7</span>
+                  <span class="metric-label">Học hỏi</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-number">CNTT</span>
+                  <span class="metric-label">Chuyên ngành</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills-section section-padding section-watch">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-kicker">MY SKILLS</span>
+          <h2 class="section-title">Kỹ năng của tôi</h2>
+          <p class="section-subtitle">Những kiến thức và công nghệ mình đang học tập và phát triển.</p>
+
+          <div class="filter-tabs-bar" id="skills-filter-bar" role="tablist" aria-label="Bộ lọc kỹ năng">
+            <span class="filter-pill-slider" id="skills-pill-slider" aria-hidden="true"></span>
+            <button type="button" class="filter-tab-btn active" role="tab" aria-selected="true" data-skill-filter="all">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Tất cả (6)</span>
+            </button>
+            <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-skill-filter="web">
+              <i class="fa-solid fa-globe"></i>
+              <span>Web Frontend</span>
+            </button>
+            <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-skill-filter="core">
+              <i class="fa-solid fa-terminal"></i>
+              <span>Lập trình &amp; Công cụ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="glass-card skill-card reveal-item" data-skill-cat="web" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap html-glow">
+                <i class="devicon-html5-plain colored"></i>
+              </div>
+              <span class="skill-badge">Frontend Core</span>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <p class="skill-desc">Xây dựng cấu trúc website chuẩn ngữ nghĩa, tối ưu khả năng truy cập và bố cục rõ ràng.</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">88%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="88%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal-item" data-delay="60" data-skill-cat="web" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap css-glow">
+                <i class="devicon-css3-plain colored"></i>
+              </div>
+              <span class="skill-badge">UI &amp; Styling</span>
+            </div>
+            <h3 class="skill-name">CSS3</h3>
+            <p class="skill-desc">Thiết kế giao diện hiện đại &amp; Responsive đa thiết bị với Flexbox, Grid, Glassmorphism và Animation.</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="85%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal-item" data-delay="120" data-skill-cat="web" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap js-glow">
+                <i class="devicon-javascript-plain colored"></i>
+              </div>
+              <span class="skill-badge">Interactive Web</span>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-desc">Tạo tương tác thông minh &amp; hiệu ứng động, xử lý DOM, sự kiện và tối ưu trải nghiệm người dùng.</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="80%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal-item" data-delay="180" data-skill-cat="core" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap cpp-glow">
+                <i class="devicon-cplusplus-plain colored"></i>
+              </div>
+              <span class="skill-badge">Algorithms &amp; OOP</span>
+            </div>
+            <h3 class="skill-name">C++</h3>
+            <p class="skill-desc">Tư duy thuật toán, cấu trúc dữ liệu &amp; lập trình cơ bản đến lập trình hướng đối tượng (OOP).</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">82%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="82%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal-item" data-delay="240" data-skill-cat="core" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap git-glow">
+                <i class="devicon-git-plain colored"></i>
+              </div>
+              <span class="skill-badge">Version Control</span>
+            </div>
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-desc">Quản lý mã nguồn, làm việc với nhánh (branching), lưu trữ dự án &amp; triển khai trực tiếp lên GitHub Pages.</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">84%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="84%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal-item" data-delay="300" data-skill-cat="core" data-tilt data-spotlight>
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap it-glow">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <span class="skill-badge">IT Foundation</span>
+            </div>
+            <h3 class="skill-name">Tư duy CNTT</h3>
+            <p class="skill-desc">Khám phá phần mềm, kiến thức nền tảng công nghệ, tối ưu hóa hệ thống &amp; giải quyết vấn đề logic.</p>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-meta">
+                <span>Mức độ nắm vững</span>
+                <span class="skill-percent">90%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-bar" data-width="90%"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section section-padding section-watch">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-kicker">PROJECTS &amp; STUDY</span>
+          <h2 class="section-title">Dự án &amp; Học tập</h2>
+          <p class="section-subtitle">Các dự án thực hành, sản phẩm cá nhân và quá trình rèn luyện chuyên môn ngành Công nghệ thông tin.</p>
+
+          <div class="filter-tabs-bar" id="projects-filter-bar" role="tablist" aria-label="Bộ lọc dự án">
+            <span class="filter-pill-slider" id="projects-pill-slider" aria-hidden="true"></span>
+            <button type="button" class="filter-tab-btn active" role="tab" aria-selected="true" data-project-filter="all">
+              <i class="fa-solid fa-cubes"></i>
+              <span>Tất cả (03)</span>
+            </button>
+            <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-project-filter="study">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Học tập CNTT</span>
+            </button>
+            <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-project-filter="web">
+              <i class="fa-solid fa-code"></i>
+              <span>Web Portfolio</span>
+            </button>
+            <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-project-filter="cpp">
+              <i class="fa-solid fa-microchip"></i>
+              <span>C++ &amp; OOP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="glass-card project-card reveal-item" data-project-cat="study" data-tilt data-spotlight>
+            <div class="project-number-badge">01</div>
+
+            <div class="project-mockup mockup-study" aria-hidden="true">
+              <div class="mockup-bar">
+                <span class="m-dot r"></span>
+                <span class="m-dot y"></span>
+                <span class="m-dot g"></span>
+                <span class="mockup-title">it-learning-dashboard.sh</span>
+              </div>
+              <div class="mockup-content study-dashboard-ui">
+                <div class="dash-metric-row">
+                  <div class="dash-stat">
+                    <span class="dash-label">CORE TRACK</span>
+                    <strong class="dash-val">CNTT &amp; CS</strong>
+                  </div>
+                  <div class="dash-stat">
+                    <span class="dash-label">STATUS</span>
+                    <strong class="dash-val text-cyan">ACTIVE</strong>
+                  </div>
+                </div>
+                <div class="dash-bars">
+                  <div class="dash-bar-item">
+                    <span>Web Dev</span>
+                    <div class="mini-progress"><span style="width: 88%"></span></div>
+                  </div>
+                  <div class="dash-bar-item">
+                    <span>Algorithms</span>
+                    <div class="mini-progress"><span style="width: 82%"></span></div>
+                  </div>
+                  <div class="dash-bar-item">
+                    <span>System &amp; Git</span>
+                    <div class="mini-progress"><span style="width: 85%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Học tập &amp; Nghiên cứu</span>
+              <h3 class="project-title">Học tập &amp; Nền tảng CNTT</h3>
+              <p class="project-desc">
+                Không ngừng trau dồi kiến thức về Công nghệ thông tin, cấu trúc máy tính và phát triển kỹ năng lập trình vững chắc qua từng học phần và dự án tự học.
+              </p>
+              <div class="project-tags">
+                <span class="pill-tag">CNTT</span>
+                <span class="pill-tag">Self-Learning</span>
+                <span class="pill-tag">Tech</span>
+                <span class="pill-tag">HTML</span>
+                <span class="pill-tag">CSS</span>
+                <span class="pill-tag">JavaScript</span>
+                <span class="pill-tag">C++</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal-item" data-delay="100" data-project-cat="web" data-tilt data-spotlight>
+            <div class="project-number-badge">02</div>
+
+            <div class="project-mockup mockup-portfolio" aria-hidden="true">
+              <div class="mockup-bar">
+                <span class="m-dot r"></span>
+                <span class="m-dot y"></span>
+                <span class="m-dot g"></span>
+                <span class="mockup-title">phuvinh.github.io</span>
+              </div>
+              <div class="mockup-content portfolio-preview-ui">
+                <div class="mini-nav-pill">
+                  <span class="mini-logo">&lt;PV/&gt;</span>
+                  <div class="mini-nav-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="mini-hero-split">
+                  <div class="mini-hero-left">
+                    <div class="mini-badge-line"></div>
+                    <div class="mini-title-line"></div>
+                    <div class="mini-sub-line"></div>
+                    <div class="mini-btn-row">
+                      <span class="mini-btn-pri"></span>
+                      <span class="mini-btn-sec"></span>
+                    </div>
+                  </div>
+                  <div class="mini-bento-right">
+                    <div class="mini-bento-box"></div>
+                    <div class="mini-bento-box"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Web Development</span>
+              <h3 class="project-title">Portfolio cá nhân</h3>
+              <p class="project-desc">
+                Thiết kế website giới thiệu bản thân, kỹ năng, học vấn và các dự án cá nhân chuẩn hiện đại bằng HTML, CSS và JavaScript, sẵn sàng triển khai trên GitHub Pages.
+              </p>
+              <div class="project-tags">
+                <span class="pill-tag">HTML5</span>
+                <span class="pill-tag">CSS3</span>
+                <span class="pill-tag">JavaScript</span>
+                <span class="pill-tag">Responsive</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal-item" data-delay="200" data-project-cat="cpp" data-tilt data-spotlight>
+            <div class="project-number-badge">03</div>
+
+            <div class="project-mockup mockup-cpp" aria-hidden="true">
+              <div class="mockup-bar">
+                <span class="m-dot r"></span>
+                <span class="m-dot y"></span>
+                <span class="m-dot g"></span>
+                <span class="mockup-title">algorithm_oop.cpp</span>
+              </div>
+              <div class="mockup-content cpp-editor-ui">
+                <div class="cpp-code-lines">
+                  <div class="cpp-line"><span class="c-kw">#include</span> <span class="c-str">&lt;iostream&gt;</span></div>
+                  <div class="cpp-line"><span class="c-kw">#include</span> <span class="c-str">&lt;vector&gt;</span></div>
+                  <div class="cpp-line"><span class="c-kw">class</span> <span class="c-cls">StudentIT</span> {</div>
+                  <div class="cpp-line">  <span class="c-kw">public:</span> <span class="c-fn">void</span> <span class="c-cls">solveAlgorithm</span>();</div>
+                  <div class="cpp-line">};</div>
+                </div>
+                <div class="cpp-status-bar">
+                  <span><i class="fa-solid fa-circle-check"></i> Build: 0 Errors</span>
+                  <span>C++20 &bull; x64</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-category">Algorithm &amp; Programming</span>
+              <h3 class="project-title">Bài tập lập trình C++</h3>
+              <p class="project-desc">
+                Thực hành các bài tập về mảng, thuật toán, sắp xếp dữ liệu, cấu trúc dữ liệu cơ bản và lập trình hướng đối tượng (OOP) bằng ngôn ngữ C++.
+              </p>
+              <div class="project-tags">
+                <span class="pill-tag">C++</span>
+                <span class="pill-tag">Algorithm</span>
+                <span class="pill-tag">OOP</span>
+                <span class="pill-tag">Data Structures</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section section-padding section-watch">
+      <div class="container">
+        <div class="contact-card glass-card reveal-item" data-tilt data-spotlight>
+          <div class="contact-glow-ring" aria-hidden="true"></div>
+          <span class="section-kicker">GET IN TOUCH</span>
+          <h2 class="contact-title">Cảm ơn bạn đã ghé thăm!</h2>
+          <p class="contact-desc">
+            Rất vui được kết nối, giao lưu và học hỏi cùng mọi người trong lĩnh vực Công nghệ thông tin. Đừng ngần ngại liên hệ với mình qua các kênh bên dưới!
+          </p>
+
+          <div class="contact-pills-row">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-pill ripple-btn magnetic-btn">
+              <i class="devicon-github-original"></i>
+              <span>GitHub</span>
+              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-pill ripple-btn magnetic-btn">
+              <i class="fa-brands fa-facebook"></i>
+              <span>Facebook</span>
+              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+            </a>
+
+            <a href="mailto:doanhaphuvinh.it@gmail.com" class="social-pill ripple-btn magnetic-btn">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="email-text">doanhaphuvinh.it@gmail.com</span>
+            </a>
+
+            <button type="button" class="social-pill copy-email-pill ripple-btn magnetic-btn" id="copy-email-btn" data-email="doanhaphuvinh.it@gmail.com" aria-label="Sao chép địa chỉ Email">
+              <i class="fa-regular fa-copy"></i>
+              <span>Sao chép Email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-bracket">&lt;</span><span class="logo-text">PhúVinh</span><span class="logo-slash"> /&gt;</span>
+        <span class="footer-divider">&bull;</span>
+        <span class="footer-role">Sinh viên Công nghệ thông tin</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Đoàn Hà Phú Vinh. Designed &amp; Built with passion.</p>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top magnetic-btn" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Đã sao chép!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
